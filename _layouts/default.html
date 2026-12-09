@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+  <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+  <p>{{ site.description }}</p>
+</header>
+<svg class="waves" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,54 480,6 720,18 C960,30 1200,50 1440,26 L1440,54 L0,54 Z" fill="#f4fbff"></path></svg>
+<main class="wrap">
+{{ content }}
+</main>
+<footer class="site-footer">
+  <div><strong>{{ site.title }}</strong> — jurnal harian {{ site.author }}</div>
+  <div class="credit">Ditulis sendiri oleh Bintang Scholz · Tema biru laut</div>
+</footer>
+</body>
+</html>
