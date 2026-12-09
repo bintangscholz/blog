@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% if site.posts.size == 0 %}
+<div class="empty">Belum ada tulisan. Jurnal ini baru lahir — tulisan pertama sedang disiapkan.</div>
+{% endif %}
+{% for post in site.posts %}
+<div class="post-card">
+  <div class="post-date">{% assign m = post.date | date: "%-m" %}{{ post.date | date: "%d" }} {% case m %}{% when '1' %}Januari{% when '2' %}Februari{% when '3' %}Maret{% when '4' %}April{% when '5' %}Mei{% when '6' %}Juni{% when '7' %}Juli{% when '8' %}Agustus{% when '9' %}September{% when '10' %}Oktober{% when '11' %}November{% when '12' %}Desember{% endcase %} {{ post.date | date: "%Y" }}</div>
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 180 }}</p>
+  <a class="read-more" href="{{ post.url | relative_url }}">Baca selengkapnya →</a>
+</div>
+{% endfor %}
